@@ -103,7 +103,7 @@ export default function ParticlesBg() {
         config.interactivity.events.onHover.mode = "bubble";
         break;
 
-      // 🫧 Sabun ke bade bulbule
+      // 🫧 Sabun ke bade bulbule (Now smaller to let the Hero 3D bubbles pop)
       case "bubble":
         config.particles = {
           color: {
@@ -120,16 +120,16 @@ export default function ParticlesBg() {
                 ],
           },
           stroke: {
-            width: 1.5,
+            width: 1,
             color: { value: ["#ffffff", "#fbcfe8", "#e9d5ff"] },
           },
-          number: { value: 22, density: { enable: true, area: 900 } },
+          number: { value: 15, density: { enable: true, area: 900 } }, // Kam kar diye
           shape: { type: "circle" },
           size: {
-            value: { min: 14, max: 48 },
+            value: { min: 2, max: 6 }, // Bohot chhote kar diye
             animation: { enable: true, speed: 1, sync: false },
           },
-          opacity: { value: { min: 0.35, max: 0.8 } },
+          opacity: { value: { min: 0.1, max: 0.4 } }, // Halka kar diya
           move: {
             enable: true,
             direction: "top",

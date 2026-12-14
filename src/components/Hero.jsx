@@ -34,6 +34,37 @@ export default function Hero() {
 
   return (
     <section className="min-h-screen flex items-center relative px-6 pt-28 pb-12 overflow-hidden bg-transparent text-[var(--text-color)] transition-colors duration-500">
+      
+      {/* UPDATED CSS Keyframes for Top-to-Bottom Falling Bubbles */}
+      <style>
+        {`
+          @keyframes bubbleFall {
+            0% { 
+              transform: translate(0, -20vh) scale(0.8); 
+              opacity: 0; 
+            }
+            10% { 
+              opacity: 0.6; 
+              transform: translate(5vw, 5vh) scale(1);
+            }
+            30% { 
+              transform: translate(-10vw, 30vh) scale(1.1); 
+            }
+            60% { 
+              transform: translate(15vw, 60vh) scale(0.9); 
+            }
+            90% { 
+              opacity: 0.6; 
+              transform: translate(-5vw, 90vh) scale(1);
+            }
+            100% { 
+              transform: translate(0, 110vh) scale(1.1); 
+              opacity: 0; 
+            }
+          }
+        `}
+      </style>
+
       {/* =========================================
           BACKGROUND EFFECTS (Images, Moon, Sun)
       ========================================= */}
@@ -128,11 +159,45 @@ export default function Hero() {
           </>
         )}
 
-        {/* 5. BUBBLE (Glowing Background) */}
+        {/* 5. BUBBLE (Top-to-Bottom Falling & Roaming Bubbles) */}
         {activeTheme === "bubble" && (
-          <div
-            className={`absolute top-[20%] left-[20%] w-[600px] h-[600px] rounded-full filter blur-[120px] ${isDark ? "bg-pink-600/20" : "bg-pink-300/40"}`}
-          ></div>
+          <>
+            {/* Background Pink Glow */}
+            <div
+              className={`absolute top-[20%] left-[20%] w-[600px] h-[600px] rounded-full filter blur-[120px] ${isDark ? "bg-pink-600/20" : "bg-pink-300/40"}`}
+            ></div>
+
+            {/* 3D Bubbles */}
+            {[...Array(18)].map((_, i) => {
+              const size = Math.random() * 80 + 50; // 50px to 130px
+              const left = Math.random() * 100; // 0 to 100vw
+              const duration = Math.random() * 20 + 25; // 25s to 45s
+              const delay = -Math.random() * 40; // Instant start spread out
+
+              return (
+                <div
+                  key={`hero-bubble-${i}`}
+                  className="absolute rounded-full border-2 border-white/40 backdrop-blur-md"
+                  style={{ 
+                    width: `${size}px`, 
+                    height: `${size}px`,
+                    left: `${left}vw`,
+                    top: "-20vh", // Start from top
+                    // Thodi zyada bright background for dark mode visibility
+                    background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.2) 60%, rgba(236,72,153,0.4))',
+                    boxShadow: 'inset -10px -10px 20px rgba(255, 255, 255, 0.6), inset 10px 10px 20px rgba(236, 72, 153, 0.2), 0 10px 30px rgba(236,72,153,0.3)',
+                    animation: `bubbleFall ${duration}s ease-in-out infinite`,
+                    animationDelay: `${delay}s`,
+                  }}
+                >
+                  {/* Top Left White Highlight */}
+                  <div className="absolute top-[15%] left-[15%] w-[30%] h-[30%] bg-white rounded-full blur-[2px] opacity-90"></div>
+                  {/* Bottom Right Pink Reflection */}
+                  <div className="absolute bottom-[10%] right-[20%] w-[40%] h-[20%] bg-pink-300 rounded-full blur-[4px] opacity-70"></div>
+                </div>
+              );
+            })}
+          </>
         )}
 
         {/* 6. GLASS (Colorful Orbs) */}
@@ -161,15 +226,14 @@ export default function Hero() {
       </div>
 
       {/* =========================================
-          PARTICLES CANVAS (Glass Click Effect)
+          PARTICLES CANVAS
       ========================================= */}
       <div className="absolute inset-0 z-[1] pointer-events-none">
-        {/* ParticlesBg ab poori window par click detect karega */}
         <ParticlesBg />
       </div>
 
       {/* =========================================
-          MAIN CONTENT (Text & Code Window)
+          MAIN CONTENT
       ========================================= */}
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center z-10 relative pointer-events-none">
         {/* LEFT SIDE */}
