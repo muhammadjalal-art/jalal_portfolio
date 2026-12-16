@@ -311,14 +311,14 @@ export default function Hero() {
               <FaGithub />
             </a>
             <a
-              href="https://www.linkedin.com/in/muhammad-jalal-chattha-11030842b/"
+              href="https://www.linkedin.com/in/muhammad-jalal-chattha/"
               target="_blank"
               className="text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] text-2xl transition-all duration-300 hover:scale-110"
             >
               <FaLinkedin />
             </a>
             <a
-              href="#"
+              href="https://x.com/muhamad_jalal_"
               className="text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] text-2xl transition-all duration-300 hover:scale-110"
             >
               <FaTwitter />

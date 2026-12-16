@@ -67,7 +67,7 @@ export default function Contact() {
                     Email Me
                   </p>
                   <a
-                    href="mailto:hello@jalalchattha.com"
+                    href="mailto:muhammadjalalchatha.com"
                     className="text-lg font-semibold text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors duration-500"
                   >
                     muhammadjalalchatha.com
@@ -83,7 +83,7 @@ export default function Contact() {
                     Call Me
                   </p>
                   <a
-                    href="tel:+923000000000"
+                    href="tel:+923412217286"
                     className="text-lg font-semibold text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors duration-500"
                   >
                     +92 341 2217286
@@ -114,14 +114,14 @@ export default function Contact() {
                 <FaGithub size={20} />
               </a>
               <a
-                href="https://www.linkedin.com/in/muhammad-jalal-chattha-11030842b/"
+                href="https://www.linkedin.com/in/muhammad-jalal-chattha/"
                 target="_blank"
                 className="theme-btn w-12 h-12 border border-[var(--border-color)] bg-[var(--card-color)] flex items-center justify-center text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] hover:border-[var(--accent-color)] transition-all duration-500"
               >
                 <FaLinkedin size={20} />
               </a>
               <a
-                href="#"
+                href="https://x.com/muhamad_jalal_"
                 className="theme-btn w-12 h-12 border border-[var(--border-color)] bg-[var(--card-color)] flex items-center justify-center text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] hover:border-[var(--accent-color)] transition-all duration-500"
               >
                 <FaTwitter size={20} />

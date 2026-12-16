@@ -27,14 +27,14 @@ export default function Footer() {
             <FaGithub size={18} />
           </a>
           <a
-            href="https://www.linkedin.com/in/muhammad-jalal-chattha-11030842b/"
+            href="https://www.linkedin.com/in/muhammad-jalal-chattha/"
             target="_blank"
             className="theme-btn w-10 h-10 border border-[var(--border-color)] bg-[var(--card-color)] flex items-center justify-center text-[var(--text-color)] opacity-60 hover:opacity-100 hover:text-[var(--accent-color)] hover:border-[var(--accent-color)] transition-all duration-500"
           >
             <FaLinkedin size={18} />
           </a>
           <a
-            href="#"
+            href="https://x.com/muhamad_jalal_"
             className="theme-btn w-10 h-10 border border-[var(--border-color)] bg-[var(--card-color)] flex items-center justify-center text-[var(--text-color)] opacity-60 hover:opacity-100 hover:text-[var(--accent-color)] hover:border-[var(--accent-color)] transition-all duration-500"
           >
             <FaTwitter size={18} />
