@@ -1,16 +1,33 @@
-# React + Vite
+# MJ.Dev — Interactive Multi-Theme Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, responsive, and interactive personal portfolio for **Muhammad Jalal Chattha (MJ.Dev)**, built with React, Tailwind CSS, and Framer Motion.
 
-Currently, two official plugins are available:
+## 🔗 Live Demo
+[View Live Portfolio](https://apna-vercel-link-yahan-daalo.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- 🎨 **6 Switchable Themes:** Monochrome, Water, Glass, Bubble, Nature, Desert
+- 🌗 **Light & Dark Mode:** Separate designs for each theme
+- ✨ **Theme-Specific Particles:** Stars, water drops, 3D bubbles, falling leaves, sand & glass shatter
+- 🧩 **Dynamic UI Shapes:** Buttons, cards, and navbar adapt to the active theme
+- 💻 **Interactive Code Window:** `developer.js` mockup with orbiting tech icons
+- 📱 **Fully Responsive:** Optimized for mobile, tablet, and desktop
+- ⚡ **Smooth Animations:** Powered by Framer Motion & tsparticles
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the Oxlint configuration
+- React.js
+- Tailwind CSS
+- Framer Motion
+- tsparticles
+- React Router
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🚀 Run Locally
+
+```bash
+git clone https://github.com/muhammadjalal-art/jalal_portfolio.git
+cd jalal_portfolio
+npm install
+npm run dev
