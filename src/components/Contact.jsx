@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   FaEnvelope,
@@ -10,6 +11,67 @@ import {
 } from "react-icons/fa";
 
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState({ type: "", message: "" });
+
+  // ⚠️ YAHAN WEB3FORMS KI ACCESS KEY PASTE KARO
+  const ACCESS_KEY = "336914f5-de6b-4c1d-a744-8d52a301b231";
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setStatus({ type: "", message: "" });
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `New Portfolio Message from ${formData.name}`,
+          from_name: "MJ.Dev Portfolio",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setStatus({
+          type: "success",
+          message: "✅ Message sent successfully! I'll reply soon.",
+        });
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setStatus({
+          type: "error",
+          message: "❌ Something went wrong. Please try again.",
+        });
+      }
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message: "❌ Network error. Please check your connection.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -67,10 +129,10 @@ export default function Contact() {
                     Email Me
                   </p>
                   <a
-                    href="mailto:muhammadjalalchatha.com"
+                    href="mailto:muhammadjalalchatha@gmail.com"
                     className="text-lg font-semibold text-[var(--text-color)] hover:text-[var(--accent-color)] transition-colors duration-500"
                   >
-                    muhammadjalalchatha.com
+                    muhammadjalalchatha@gmail.com
                   </a>
                 </div>
               </div>
@@ -109,6 +171,7 @@ export default function Contact() {
               <a
                 href="https://github.com/muhammadjalal-art"
                 target="_blank"
+                rel="noreferrer"
                 className="theme-btn w-12 h-12 border border-[var(--border-color)] bg-[var(--card-color)] flex items-center justify-center text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] hover:border-[var(--accent-color)] transition-all duration-500"
               >
                 <FaGithub size={20} />
@@ -116,12 +179,15 @@ export default function Contact() {
               <a
                 href="https://www.linkedin.com/in/muhammad-jalal-chattha/"
                 target="_blank"
+                rel="noreferrer"
                 className="theme-btn w-12 h-12 border border-[var(--border-color)] bg-[var(--card-color)] flex items-center justify-center text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] hover:border-[var(--accent-color)] transition-all duration-500"
               >
                 <FaLinkedin size={20} />
               </a>
               <a
                 href="https://x.com/muhamad_jalal_"
+                target="_blank"
+                rel="noreferrer"
                 className="theme-btn w-12 h-12 border border-[var(--border-color)] bg-[var(--card-color)] flex items-center justify-center text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] hover:border-[var(--accent-color)] transition-all duration-500"
               >
                 <FaTwitter size={20} />
@@ -135,7 +201,10 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <form className="theme-card bg-[var(--card-color)] border border-[var(--border-color)] p-8 relative transition-colors duration-300">
+            <form
+              onSubmit={handleSubmit}
+              className="theme-card bg-[var(--card-color)] border border-[var(--border-color)] p-8 relative transition-colors duration-300"
+            >
               <div className="absolute top-0 left-0 w-full h-1 bg-[var(--accent-color)] transition-colors duration-500 rounded-t-xl"></div>
               <h3 className="text-2xl font-bold mb-6 text-[var(--text-color)]">
                 Send Me a Message
@@ -146,9 +215,12 @@ export default function Contact() {
                   <label className="block text-sm font-medium text-[var(--text-color)] opacity-70 mb-2">
                     Your Name
                   </label>
-                  {/* REMOVED theme-btn & theme-card from inputs */}
                   <input
                     type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
                     placeholder="John Doe"
                     className="w-full bg-gray-100 dark:bg-[#ffffff10] border border-gray-300 dark:border-[var(--border-color)] rounded-xl px-4 py-3 text-[var(--text-color)] placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-[var(--accent-color)] transition-colors duration-500"
                   />
@@ -159,6 +231,10 @@ export default function Contact() {
                   </label>
                   <input
                     type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
                     placeholder="john@example.com"
                     className="w-full bg-gray-100 dark:bg-[#ffffff10] border border-gray-300 dark:border-[var(--border-color)] rounded-xl px-4 py-3 text-[var(--text-color)] placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-[var(--accent-color)] transition-colors duration-500"
                   />
@@ -168,6 +244,10 @@ export default function Contact() {
                     Message
                   </label>
                   <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
                     rows="4"
                     placeholder="Hello Jalal, I would like to talk about..."
                     className="w-full bg-gray-100 dark:bg-[#ffffff10] border border-gray-300 dark:border-[var(--border-color)] rounded-xl px-4 py-3 text-[var(--text-color)] placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-[var(--accent-color)] transition-colors duration-500 resize-none"
@@ -175,11 +255,24 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="theme-btn w-full flex items-center justify-center gap-3 px-8 py-4 border-2 border-[var(--accent-color)] !bg-[var(--accent-color)] !text-[var(--bg-color)] font-bold tracking-widest uppercase text-sm hover:!bg-transparent hover:!text-[var(--accent-color)] transition-all duration-500 group"
+                  disabled={isSubmitting}
+                  className="theme-btn w-full flex items-center justify-center gap-3 px-8 py-4 border-2 border-[var(--accent-color)] !bg-[var(--accent-color)] !text-[var(--bg-color)] font-bold tracking-widest uppercase text-sm hover:!bg-transparent hover:!text-[var(--accent-color)] transition-all duration-500 group disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  Send Message{" "}
+                  {isSubmitting ? "Sending..." : "Send Message"}
                   <FaPaperPlane className="group-hover:translate-x-2 group-hover:-translate-y-1 transition-transform duration-300" />
                 </button>
+
+                {status.message && (
+                  <p
+                    className={`text-sm font-medium text-center mt-2 ${
+                      status.type === "success"
+                        ? "text-green-500"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {status.message}
+                  </p>
+                )}
               </div>
             </form>
           </motion.div>
