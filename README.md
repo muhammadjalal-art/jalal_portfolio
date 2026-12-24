@@ -1,4 +1,4 @@
-# MJ.Dev — Interactive Multi-Theme Portfolio
+# MJ — Interactive Multi-Theme Portfolio
 
 A modern, responsive, and interactive personal portfolio for **Muhammad Jalal Chattha (MJ.Dev)**, built with React, Tailwind CSS, and Framer Motion.
 
