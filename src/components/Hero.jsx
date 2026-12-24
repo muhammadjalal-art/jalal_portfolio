@@ -8,7 +8,7 @@ import {
   FaNodeJs,
 } from "react-icons/fa";
 import { SiMongodb, SiTailwindcss } from "react-icons/si";
-import ParticlesBg from "./ParticlesBg";
+import ThemeField from "./ThemeField";
 import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeContext";
@@ -34,37 +34,6 @@ export default function Hero() {
 
   return (
     <section className="min-h-screen flex items-center relative px-6 pt-28 pb-12 overflow-hidden bg-transparent text-[var(--text-color)] transition-colors duration-500">
-      
-      {/* UPDATED CSS Keyframes for Top-to-Bottom Falling Bubbles */}
-      <style>
-        {`
-          @keyframes bubbleFall {
-            0% { 
-              transform: translate(0, -20vh) scale(0.8); 
-              opacity: 0; 
-            }
-            10% { 
-              opacity: 0.6; 
-              transform: translate(5vw, 5vh) scale(1);
-            }
-            30% { 
-              transform: translate(-10vw, 30vh) scale(1.1); 
-            }
-            60% { 
-              transform: translate(15vw, 60vh) scale(0.9); 
-            }
-            90% { 
-              opacity: 0.6; 
-              transform: translate(-5vw, 90vh) scale(1);
-            }
-            100% { 
-              transform: translate(0, 110vh) scale(1.1); 
-              opacity: 0; 
-            }
-          }
-        `}
-      </style>
-
       {/* =========================================
           BACKGROUND EFFECTS (Images, Moon, Sun)
       ========================================= */}
@@ -159,44 +128,13 @@ export default function Hero() {
           </>
         )}
 
-        {/* 5. BUBBLE (Top-to-Bottom Falling & Roaming Bubbles) */}
+        {/* 5. BUBBLE (Pink Glow) */}
         {activeTheme === "bubble" && (
           <>
             {/* Background Pink Glow */}
             <div
               className={`absolute top-[20%] left-[20%] w-[600px] h-[600px] rounded-full filter blur-[120px] ${isDark ? "bg-pink-600/20" : "bg-pink-300/40"}`}
             ></div>
-
-            {/* 3D Bubbles */}
-            {[...Array(18)].map((_, i) => {
-              const size = Math.random() * 80 + 50; // 50px to 130px
-              const left = Math.random() * 100; // 0 to 100vw
-              const duration = Math.random() * 20 + 25; // 25s to 45s
-              const delay = -Math.random() * 40; // Instant start spread out
-
-              return (
-                <div
-                  key={`hero-bubble-${i}`}
-                  className="absolute rounded-full border-2 border-white/40 backdrop-blur-md"
-                  style={{ 
-                    width: `${size}px`, 
-                    height: `${size}px`,
-                    left: `${left}vw`,
-                    top: "-20vh", // Start from top
-                    // Thodi zyada bright background for dark mode visibility
-                    background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.2) 60%, rgba(236,72,153,0.4))',
-                    boxShadow: 'inset -10px -10px 20px rgba(255, 255, 255, 0.6), inset 10px 10px 20px rgba(236, 72, 153, 0.2), 0 10px 30px rgba(236,72,153,0.3)',
-                    animation: `bubbleFall ${duration}s ease-in-out infinite`,
-                    animationDelay: `${delay}s`,
-                  }}
-                >
-                  {/* Top Left White Highlight */}
-                  <div className="absolute top-[15%] left-[15%] w-[30%] h-[30%] bg-white rounded-full blur-[2px] opacity-90"></div>
-                  {/* Bottom Right Pink Reflection */}
-                  <div className="absolute bottom-[10%] right-[20%] w-[40%] h-[20%] bg-pink-300 rounded-full blur-[4px] opacity-70"></div>
-                </div>
-              );
-            })}
           </>
         )}
 
@@ -225,11 +163,9 @@ export default function Hero() {
         )}
       </div>
 
-      {/* =========================================
-          PARTICLES CANVAS
-      ========================================= */}
+      {/* Har theme ke click aur mouse wale effects */}
       <div className="absolute inset-0 z-[1] pointer-events-none">
-        <ParticlesBg />
+        <ThemeField theme={activeTheme} isDark={isDark} />
       </div>
 
       {/* =========================================
@@ -265,11 +201,11 @@ export default function Hero() {
           <div className="text-2xl md:text-3xl font-bold mb-8 h-10 text-[var(--text-color)] opacity-80 w-full max-w-md">
             <TypeAnimation
               sequence={[
-                "Full Stack Developer",
+                "React Developer",
                 2000,
-                "MERN Stack Expert",
+                "Learning MERN Stack",
                 2000,
-                "React & Node Dev",
+                "ADP CS Student",
                 2000,
                 "Problem Solver",
                 2000,
@@ -282,9 +218,8 @@ export default function Hero() {
           </div>
 
           <p className="text-[var(--text-color)] opacity-70 max-w-md text-base md:text-lg mb-10 leading-relaxed transition-colors duration-500">
-            A passionate Full Stack Developer based in Pakistan. I turn complex
-            problems into elegant digital solutions and build scalable web
-            applications.
+            A React developer based in Pakistan, learning full stack
+            development. I turn ideas into interactive web experiences.
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-12 w-full">
@@ -306,6 +241,7 @@ export default function Hero() {
             <a
               href="https://github.com/muhammadjalal-art"
               target="_blank"
+              rel="noreferrer"
               className="text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] text-2xl transition-all duration-300 hover:scale-110"
             >
               <FaGithub />
@@ -313,12 +249,15 @@ export default function Hero() {
             <a
               href="https://www.linkedin.com/in/muhammad-jalal-chattha/"
               target="_blank"
+              rel="noreferrer"
               className="text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] text-2xl transition-all duration-300 hover:scale-110"
             >
               <FaLinkedin />
             </a>
             <a
               href="https://x.com/muhamad_jalal_"
+              target="_blank"
+              rel="noreferrer"
               className="text-[var(--text-color)] opacity-70 hover:opacity-100 hover:text-[var(--accent-color)] text-2xl transition-all duration-300 hover:scale-110"
             >
               <FaTwitter />
@@ -369,7 +308,7 @@ export default function Hero() {
                 <p className="pl-4">
                   role:{" "}
                   <span className="text-[var(--accent-color)] font-bold transition-colors duration-500">
-                    'Full Stack Developer'
+                    'React Developer'
                   </span>
                   ,
                 </p>
@@ -380,7 +319,7 @@ export default function Hero() {
                   </span>
                   ,{" "}
                   <span className="text-[var(--accent-color)] font-bold transition-colors duration-500">
-                    'Node'
+                    'Tailwind'
                   </span>
                   ],
                 </p>
