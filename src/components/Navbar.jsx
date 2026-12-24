@@ -161,7 +161,7 @@ export default function Navbar() {
               {style.icon}
             </motion.span>
             <span>
-              MJ.<span className="text-[var(--accent-color)]">Dev</span>
+              MJ
             </span>
           </Link>
 
